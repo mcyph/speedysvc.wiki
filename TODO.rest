@@ -1,7 +1,3 @@
-===========================
-TODO
-===========================
-
 * It would be nice to be able to transparently call methods using
   REST, so as to allow services to use the same code.
   If this was to be implemented, it would likely allow requests
