@@ -35,6 +35,3 @@
   I'm not sure much performance would be gained, except when there are lots of
   servers for a single service (as each client has its own spinlock/
   named semaphore).
-
-* Add transparent compression support for NetworkServer/NetworkClient,
-  with the client receiving the compression type before first commands.
