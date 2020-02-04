@@ -30,3 +30,26 @@ Other capabilities:
   decorator, like ``@json_method``. Clients verify all their method names match with
   the server's. They copy the port/name from the server, so as to reduce the amount of
   places things need to be kept up-to-date.
+
+.. _separation of concerns: https://en.wikipedia.org/wiki/Separation_of_concerns
+.. _copy-on-write: https://en.wikipedia.org/wiki/Copy-on-write
+.. _mmap: https://docs.python.org/3/library/mmap.html
+.. _Windows Subsystem for Linux: https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux
+.. _page size: https://en.wikipedia.org/wiki/Page_(computer_memory)
+.. _shared memory: https://en.wikipedia.org/wiki/Shared_memory
+.. _Global Interpreter Lock (GIL): https://en.wikipedia.org/wiki/Global_interpreter_lock
+.. _GIL: https://en.wikipedia.org/wiki/Global_interpreter_lock
+.. _`multiprocessing module`: https://docs.python.org/3/library/multiprocessing.html
+.. _pipe2: https://linux.die.net/man/2/pipe2
+.. _Unix(tm) domain sockets: https://en.wikipedia.org/wiki/Unix_domain_socket
+.. _pipe/pipe2: https://linux.die.net/man/2/pipe2
+.. _message queues: http://man7.org/linux/man-pages/man7/mq_overview.7.html
+.. _TCP sockets: https://en.wikipedia.org/wiki/Transmission_Control_Protocol
+.. _spinlocks: https://en.wikipedia.org/wiki/Spinlock
+.. _named semaphores: http://man7.org/linux/man-pages/man7/sem_overview.7.html
+.. _named semaphore: http://man7.org/linux/man-pages/man7/sem_overview.7.html
+.. _mutexes: https://en.wikipedia.org/wiki/Lock_(computer_science)
+.. _spinlock: https://en.wikipedia.org/wiki/Spinlock
+.. _between 0.75ms and 6ms: https://stackoverflow.com/questions/16401294/how-to-know-linux-scheduler-time-slice
+.. _pre-emptive multitasking: https://en.wikipedia.org/wiki/Preemption_(computing)#Preemptive_multitasking
+.. _process time slice: https://en.wikipedia.org/wiki/Preemption_(computing)#Time_slice
