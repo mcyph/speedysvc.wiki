@@ -1,7 +1,3 @@
-==============================
-Hybrid Spin Semaphore
-==============================
-
 Most applications won't need to use this class directly.
 To create a hybrid spin semaphore, you need to use the
 HybridLock constructor:
