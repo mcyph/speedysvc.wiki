@@ -1,0 +1,32 @@
+This module provides low-latency, high-throughput interprocess services using
+`shared memory`_. It allows for basic client/server interprocess method
+calls using these queues, with multiple server workers serving
+multiple clients. It is released under the MIT License.
+
+When the server is on a different PC to the client, remote procedure calls
+(RPC) are also supported over standard TCP/IP, with a fast and efficient
+protocol.
+
+While there are multiple libraries for python that can allow for interprocess
+communication, most don't use shared memory, or use synchronisation that can make
+them orders of magnitude slower. Unlike the python mmap_ module, this does not page
+written data to file on disk (is not `copy-on-write`_) often resulting in performance
+not much less than if functions were called in-process.
+
+Other capabilities:
+
+* A management web interface based on flask, showing logs/performance data for each
+  service, and allowing stopping/starting services individually.
+
+  .. image:: docs/web_index_screenshot.png
+
+* Multiple servers can serve to multiple clients: additional server worker processes
+  can optionally start when overall CPU usage exceeds a certain %. This helps to work
+  around the often-cited GIL_ limitations of python. (Note: currently, only a single
+  connection to a service can be made for each client process, but I plan to remove
+  this limitation soon.)
+
+* Not much boilerplate code required, with the server only requiring an encoding type
+  decorator, like ``@json_method``. Clients verify all their method names match with
+  the server's. They copy the port/name from the server, so as to reduce the amount of
+  places things need to be kept up-to-date.
