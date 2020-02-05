@@ -3,6 +3,10 @@ spinlock_/`named semaphore`_. This potentially allows sub-millisecond latencies,
 and high throughput, at a cost of some wasted CPU cycles (up to around
 1 millisecond per call).
 
+Unlike the python mmap module, speedysvc does not page written data to file on disk 
+(is not copy-on-write), often resulting in performance not much less than if 
+functions were called in-process.
+
 This module is useful when moving functions/in-memory data to dedicated
 process(es) rather than in each webserver worker process,
 which can use less RAM. This can also be useful when the
