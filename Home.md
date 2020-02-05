@@ -1,1 +1,1 @@
-Welcome to the speedysvc wiki!
+See also https://github.com/mcyph/speedysvc for the README file
