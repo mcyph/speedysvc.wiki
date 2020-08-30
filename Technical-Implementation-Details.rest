@@ -28,7 +28,7 @@ as shared memory is referenced by the client process' PID.
 
 It also allows RPC to be performed via ordinary TCP sockets. It uses a specific
 protocol which sends the length of data prior to sending the data
-itself so as to improve buffering performance. This can be around 4-5 times slower
+itself so as to improve buffering performance. This can be many times slower
 than shared memory, but could allow connections to remote hosts.
 
 A unique port number and service name must be provided by servers. Although the
