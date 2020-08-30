@@ -3,15 +3,15 @@ spinlock_/`named semaphore`_. This potentially allows sub-millisecond latencies,
 and high throughput, at a cost of some wasted CPU cycles (up to around
 1 millisecond per call).
 
-Unlike the python mmap module, speedysvc does not page written data to file on disk 
-(is not copy-on-write), often resulting in performance not much less than if 
-functions were called in-process.
-
 This module is useful when moving functions/in-memory data to dedicated
 process(es) rather than in each webserver worker process,
 which can use less RAM. This can also be useful when the
 `Global Interpreter Lock (GIL)`_ is a limiting factor, as it can scale up or
 down worker processes depending on CPU usage over time.
+
+Unlike the python mmap module, speedysvc does not page written data to file on disk 
+(is not copy-on-write), often resulting in performance not much less than if 
+functions were called in-process.
 
 It was also intended to be a way of allowing for a
 `separation of concerns`_, effectively allowing larger complex programs to be moved
@@ -26,6 +26,9 @@ be low enough for most situations I would be likely to use this.
 Currently only a single connection can be made to a service for each individual process,
 as shared memory is referenced by the client process' PID.
 
+Remote Network Calls
+^^^^^^^^^^^^^^^^^^^^
+
 It also allows RPC to be performed via ordinary TCP sockets. It uses a specific
 protocol which sends the length of data prior to sending the data
 itself so as to improve buffering performance. This can be many times slower
@@ -35,6 +38,9 @@ A unique port number and service name must be provided by servers. Although the
 port can be either an integer or bytes for the shared memory server, it's
 normally best to keep this as a number, to allow compatibility with
 network sockets.
+
+Web Management Interface
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 A management interface (by default on http://127.0.0.1:5155) can allow viewing each
 service's status as defined in the .ini file, and view memory, io and cpu usage over
@@ -49,7 +55,8 @@ single process. I wanted to separate certain aspects of my software into
 different processes, and call them as if they were local, with as little
 difference in performance (latency and throughput) as possible.
 
-There are a few solutions to this:
+Solutions
+^^^^^^^^^
 
 * Have a single process, and just live with only using a single core.
   (Or write modules in c/cython which bypass the GIL).
@@ -69,7 +76,8 @@ There are a few solutions to this:
   "microservices", and use inter-process communication, or IPC to reduce
   wastage of RAM and other resources. This is the approach I decided on.
 
-There are a number of different kinds of IPC on Linux/Unix:
+Different kinds of IPC on Linux/Unix
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * Using methods which use kernel-level synchronisation, such as sockets
   (`Unix(tm) domain sockets`_, or `TCP sockets`_), `message queues`_, or
