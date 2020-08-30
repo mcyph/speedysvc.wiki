@@ -26,8 +26,7 @@ be low enough for most situations I would be likely to use this.
 Currently only a single connection can be made to a service for each individual process,
 as shared memory is referenced by the client process' PID.
 
-Remote Network Calls
-""""""""""""""""""""
+**Remote Network Calls**
 
 It also allows RPC to be performed via ordinary TCP sockets. It uses a specific
 protocol which sends the length of data prior to sending the data
@@ -39,8 +38,7 @@ port can be either an integer or bytes for the shared memory server, it's
 normally best to keep this as a number, to allow compatibility with
 network sockets.
 
-Web Management Interface
-""""""""""""""""""""""""
+**Web Management Interface**
 
 A management interface (by default on http://127.0.0.1:5155) can allow viewing each
 service's status as defined in the .ini file, and view memory, io and cpu usage over
@@ -55,8 +53,7 @@ single process. I wanted to separate certain aspects of my software into
 different processes, and call them as if they were local, with as little
 difference in performance (latency and throughput) as possible.
 
-Solutions
-"""""""""
+**Solutions**
 
 * Have a single process, and just live with only using a single core.
   (Or write modules in c/cython which bypass the GIL).
@@ -76,8 +73,7 @@ Solutions
   "microservices", and use inter-process communication, or IPC to reduce
   wastage of RAM and other resources. This is the approach I decided on.
 
-Different kinds of IPC on Linux/Unix
-""""""""""""""""""""""""""""""""""""
+**Different kinds of IPC on Linux/Unix**
 
 * Using methods which use kernel-level synchronisation, such as sockets
   (`Unix(tm) domain sockets`_, or `TCP sockets`_), `message queues`_, or
